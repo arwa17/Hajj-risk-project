@@ -1,7 +1,7 @@
 # CPCS683 — Controlled Single-Agent vs Multi-Agent Hajj Risk Study
 
 **Source code:** https://github.com/arwa17/Hajj-risk-project  
-**Course milestones:** M4 baseline, M5 evaluation harness, and M6 controlled comparison  
+**Course milestones:** M4 baseline, M5 evaluation harness, M6 controlled comparison, and M7 exploratory follow-up  
 **Type of system:** Research prototype for synthetic Hajj crowd-risk assessment; **not** a deployed safety system.
 
 ## Start here — follow the project
@@ -18,7 +18,7 @@
 
 **Question.** Does organizing a simulated crowd-risk decision task across three specialists and a coordinator improve decision reliability compared with a single generalist when observations may be missing, noisy, or conflicting?
 
-**Hypothesis.** Specialist decomposition might improve detection of corrupted evidence and reduce incorrect or unsupported escalations, but may increase agent calls and latency. The hypothesis is **tested**, not assumed true.
+**Hypothesis.** The directional hypothesis is that Multi-Agent lowers selective error and unsupported escalation relative to Single-Agent at a common 80% target coverage, while requiring more logical calls and longer latency. This wording clarifies the original proposal after data collection; no new effect threshold or preregistration is claimed. The target coverage is shared, not the realized coverage. The reliability hypothesis was not supported by the frozen M6 results.
 
 **Manipulated factor:** Role/message organization. The recorded Gemini model was `gemini-3.5-flash-lite` (requested and observed version), with temperature `0`, top-p `1`, maximum output tokens `4096`, and fixed test seeds `11`, `42`, and `77`. Model outputs may still vary at temperature zero.
 
@@ -116,7 +116,7 @@ TMPDIR="$HOME/.hajj-risk-test-tmp" \
 
 ## 3. Data preparation and experimental controls
 
-**Original source:** [Hajj and Umrah Crowd Management Dataset](https://www.kaggle.com/datasets/ziya07/hajj-and-umrah-crowd-management-dataset/data), 10,000 synthetic records. The source has no directly supplied operational-risk target, so this study defines a fixed **proxy** risk label from seven fields: crowd density (0.25), temperature (0.20), fatigue (0.15), stress (0.15), queue time (0.10), emergency event (0.10), and distance between people (0.05). Thresholds are LOW below 1.8; MEDIUM from 1.8 through 2.4; HIGH above 2.4. These are **proxy labels, not observed incident outcomes**.
+**Original source:** [Hajj and Umrah Crowd Management Dataset](https://www.kaggle.com/datasets/ziya07/hajj-and-umrah-crowd-management-dataset/data), 10,000 synthetic records. The source has no directly supplied operational-risk target, so this study defines a fixed **proxy** risk label from seven fields: crowd density (0.25), temperature (0.20), fatigue (0.15), stress (0.15), queue time (0.10), emergency event (0.10), and distance between people (0.05). Thresholds are LOW below 1.8; MEDIUM from 1.8 through 2.4; HIGH above 2.4. These are **proxy labels, not observed incident outcomes**. The agents see the same seven fields used in the proxy formula; agreement with this formula is not independent evidence of real risk judgment. This is the primary validity limitation. No independent human labels were collected. Kaggle metadata checked in November 2026 listed CC0 (Public Domain); that does not by itself authorize publication of private run journals.
 
 The source is stratified into **7,000 train / 1,000 validation / 2,000 test** source records (`split_data.py`, seed 42). The shared XGBoost + SMOTENC training path fits preprocessing/resampling on training data only. It excludes the seven label-construction fields from its allowed 17 predictors. Both agent conditions consume the **same frozen model outputs**, not separate ML models.
 
@@ -279,6 +279,41 @@ Like M5, the second command writes within the designated private output director
 
 The aggregate result tables are also available in [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md).
 
+## M7 — Exploratory follow-up (28 November 2026)
+
+The frozen M6 test outcomes and implementation are unchanged. M7 used 40 previously used development/validation cases and seeds 11, 42, 77, not a new held-out test. Model A was `gemini-3.5-flash-lite`; Model B was `gemini-3.1-flash-lite`. The ten-arm matrix contains 1,200 decisions; the three specialist-removal arms add 360. Shared upstream checkpoints were reused where applicable, with the coordinator and downstream path evaluated under the intervention. These are matched component experiments, not independent full end-to-end replications.
+
+| Condition | Coverage | Pooled selective error | Proxy-HIGH under-escalations |
+|---|---:|---:|---:|
+| Single A | 88.33% | 58.49% | 0 |
+| Single B | 92.50% | 59.46% | 0 |
+| Multi AA | 93.33% | 63.39% | 0 |
+| Multi BB | 90.00% | 63.89% | 0 |
+| Multi AB | 92.50% | 63.06% | 0 |
+| Multi BA | 90.00% | 63.89% | 0 |
+| Median A | 93.33% | 39.29% | 15 |
+| Median B | 90.00% | 50.00% | 27 |
+| No verification A | 74.17% | 64.04% | 0 |
+| No verification B | 67.50% | 70.37% | 0 |
+
+For Multi XY, X identifies the specialist model and Y the coordinator model. Each arm has 120 decisions. On the same Model A case/seed grid, removing Crowd, Health, or Environment yielded selective errors of 55.83%, 54.78%, and 60.87% respectively, compared with 63.39% for Multi AA. Health removal introduced 18 proxy-HIGH under-escalations. Lower selective error alone is not evidence of safer decisions. Coordinator aggregation is the first recommended design target, rather than simply deleting specialists or adopting median aggregation. All M7 comparisons are exploratory; the intervals are not adjusted for multiple comparisons.
+
+In M6, among 39 Multi-Agent over-escalations, the specialist signal was above the proxy for Health in 29, Crowd in 20, and Environment in 16. These are overlapping associations, not causal attribution. The original completed outcome records matched across the reviewed recovery snapshots; this does not establish what unfinished requests would have returned under the original retry settings.
+
+See [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) for aggregate results.
+
+### Restricted evidence and one-command offline replay
+
+The team built and verified `CPCS683_FINAL_INSTRUCTOR_RECHECK_V4_PRIVATE.zip` locally on 28 November 2026. It is a restricted instructor-review archive, **not included in this public repository**. Access and redistribution approval are still required; instructors should obtain the authorized copy from the team. It contains the original 30 synthetic Test cases with proxy labels, saved reduced records (117 per architecture including clean references), the 40 Validation cases, saved M7 and removal records, and a full-scoring addendum.
+
+After receiving an authorized copy, extract it into a new private directory and run from that directory:
+
+```bash
+python3 -I -B recompute_all.py
+```
+
+Expected success marker: `COMPLETE_RECHECK_V4: PASS`. No API key or model calls are required. The team's V4 replay and separate V18 report-table reconciliation passed locally (12/12 empirical tables). The replay includes the original 2,000-draw bootstrap numerically, the additional bootstrap and case-level diagnostics/tests. It does not regenerate model responses, establish complete per-attempt journal linkage, or validate real-world risk. The original archive was separately used to reproduce the original bootstrap JSON byte-for-byte. Keep all protected artifacts outside the public repository.
+
 ## 7. Reproducibility — exactly what is and is not verified
 
 | Level | Status and evidence |
@@ -287,7 +322,7 @@ The aggregate result tables are also available in [`RESULTS_SUMMARY.md`](RESULTS
 | Offline unit/integration tests | **PASS locally:** 178 run, 0 failures, 0 errors, 1 skipped (private fixtures unavailable) |
 | Offline end-to-end system flow | **PASS locally:** scripted ISSUE, VERIFY → ISSUE, VERIFY → ABSTAIN for both agent architectures; no Gemini |
 | Offline scorer implementation | Included, covered by mock/offline tests; full replay requires private frozen files |
-| Independent reproduction of the original numerical Gemini results | **NOT PROVEN from the public repository alone**; original sealed inputs, checkpoints and traces are private |
+| Numerical replay of saved experimental results | **PASS on the team machine** using restricted V4; not reproducible from the public repository alone; independent instructor access/replay not yet confirmed |
 | Exact journal linkage for every API attempt | **NOT PROVEN**: read-only audit found 884 of 894 recorded attempt slots matched exactly, with 6 missing same-slot WAL entries and 4 same-slot mismatches; some payloads were located in other WAL slots |
 
 The read-only WAL review found no differing content among duplicated journal records, but full provider-invocation coverage cannot be claimed. The published repository should contain no API credentials, source CSV, gold labels, private prompts, raw response bodies, checkpoints, model binaries or private experiment artifacts.
@@ -303,4 +338,4 @@ Do not use the system to control real crowds, issue autonomous safety actions, o
 - **Research foundation:** N. Samrgandi (2026), *Multi-Agent Crowd-Risk Prioritization for Large-Scale Events: A Hybrid ML–Agent Approach*, International Journal of Advanced Computer Science and Applications, 17(7). https://doi.org/10.14569/IJACSA.2026.0170738
 - **Source data:** *Hajj and Umrah Crowd Management Dataset*, Kaggle, ziya07. https://www.kaggle.com/datasets/ziya07/hajj-and-umrah-crowd-management-dataset/data
 
-This repository is an independent course experiment building on the cited research; it does not claim to reproduce the source paper's exact experiments. Attribution does **not** establish the separate dataset's redistribution license.
+This repository is an independent course experiment building on the cited research; it does not claim to reproduce the source paper's exact experiments. Attribution does **not** establish permission to distribute private experiment journals. The follow-up also discusses R. Alzahrani and N. Algethami (2025), *Leveraging Machine Learning for Optimal Pilgrim Crowd Management*, https://doi.org/10.3390/electronics14132507.
