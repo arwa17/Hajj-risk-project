@@ -102,6 +102,30 @@ All 18 under-escalations after Health removal were proxy-HIGH. These are matched
 
 ### M6 additional analysis and reproducibility
 
-The original 2,000-draw descriptive bootstrap was independently replayed against the archived inputs and matched the original JSON bytes. The additional case-level analyses in report V18 use 30 source cases (not 90 independent runs). The five post-hoc tests apply Holm correction; only latency was significant after correction at 0.05. The seed-average selective-error difference (+16.62 percentage points) and pooled difference (+16.69 points) use different estimands.
+The original 2,000-draw descriptive bootstrap was independently replayed against the archived inputs and matched the original JSON bytes. The additional case-level analyses in report V19 use 30 source cases (not 90 independent runs). The five post-hoc tests apply Holm correction; only latency was significant after correction at 0.05. The seed-average selective-error difference (+16.62 percentage points) and pooled difference (+16.69 points) use different estimands.
 
-Restricted V4 offline replay and the separate V18 empirical-table reconciliation passed locally (12/12 tables). See the README for the one-command procedure. No protected records or provider responses are included in this public repository. Instructor access is pending. The proxy labels are computed from inputs visible to the agents, so the scores measure formula agreement rather than independently validated risk.
+Restricted V5 offline replay and the separate V19 empirical-table reconciliation passed locally (13/13 tables). See the README for the one-command procedure. No protected records or provider responses are included in this public repository. Instructor access is pending. The proxy labels are computed from inputs visible to the agents, so the scores measure formula agreement rather than independently validated risk.
+
+
+## Original-settings Multi-Agent rerun — matched sensitivity analysis
+
+All 61 affected executions (positions 57–117) were rerun with the original project/key and original two-attempt policy; the frozen primary experiment was not replaced. The 43 primary Test records are summarized below; clean references are excluded from the primary denominator.
+
+| Metric | Original affected subset | Original-settings rerun |
+|---|---:|---:|
+| Correct issued | 15 | 14 |
+| Over-escalation | 20 | 19 |
+| Under-escalation | 0 | 0 |
+| Abstain | 8 | 10 |
+| Terminal failed | 0 | 0 |
+| Coverage | 81.40% | 76.74% |
+| Pooled selective error | 57.14% | 57.58% |
+| Logical calls | 219 | 214 |
+| HTTP attempts | 263 | 214 |
+| Missing usage | 53/263 | 0/214 |
+| Mean wall time (s) | 47.37 | 38.84 |
+| Recorded standard-rate USD equivalent | 0.08158260 | 0.08295580 |
+
+Three of 43 primary decisions changed: one correct HIGH and one incorrect HIGH became abstentions, and one incorrect MEDIUM became HIGH. One of 18 clean-reference decisions changed to abstention. Across all 61 records, attempts decreased from 355 to 296, missing usage from 65 to zero, and recorded standard-rate equivalents were USD 0.11150050 and 0.11329110. These are not billed amounts; missing historical usage prevents a complete monetary comparison. The rerun had no additional retries or terminal failures. All 33 project-plus-retry records retained their outcome categories, although one issued risk changed.
+
+The results support persistence of proxy-relative over-escalation, not a causal estimate of the settings change: execution dates, provider conditions, and stochasticity differ. V5 includes the saved reduced records and offline comparison; instructor access remains pending.
