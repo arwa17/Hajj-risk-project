@@ -102,9 +102,9 @@ All 18 under-escalations after Health removal were proxy-HIGH. These are matched
 
 ### M6 additional analysis and reproducibility
 
-The original 2,000-draw descriptive bootstrap was independently replayed against the archived inputs and matched the original JSON bytes. The additional case-level analyses in report V19 use 30 source cases (not 90 independent runs). The five post-hoc tests apply Holm correction; only latency was significant after correction at 0.05. The seed-average selective-error difference (+16.62 percentage points) and pooled difference (+16.69 points) use different estimands.
+The original 2,000-draw descriptive bootstrap was independently replayed against the archived inputs and matched the original JSON bytes. The additional case-level analyses in report V20 use 30 source cases (not 90 independent runs). The five post-hoc tests apply Holm correction; only latency was significant after correction at 0.05. The seed-average selective-error difference (+16.62 percentage points) and pooled difference (+16.69 points) use different estimands.
 
-Restricted V5 offline replay and the separate V19 empirical-table reconciliation passed locally (13/13 tables). See the README for the one-command procedure. No protected records or provider responses are included in this public repository. Instructor access is pending. The proxy labels are computed from inputs visible to the agents, so the scores measure formula agreement rather than independently validated risk.
+Restricted V6 offline replay and the separate V20 empirical-table reconciliation passed locally (14/14 tables). See the README for the one-command procedure. No protected records or provider responses are included in this public repository. Instructor access is pending. The proxy labels are computed from inputs visible to the agents, so the scores measure formula agreement rather than independently validated risk.
 
 
 ## Original-settings Multi-Agent rerun — matched sensitivity analysis
@@ -128,4 +128,22 @@ All 61 affected executions (positions 57–117) were rerun with the original pro
 
 Three of 43 primary decisions changed: one correct HIGH and one incorrect HIGH became abstentions, and one incorrect MEDIUM became HIGH. One of 18 clean-reference decisions changed to abstention. Across all 61 records, attempts decreased from 355 to 296, missing usage from 65 to zero, and recorded standard-rate equivalents were USD 0.11150050 and 0.11329110. These are not billed amounts; missing historical usage prevents a complete monetary comparison. The rerun had no additional retries or terminal failures. All 33 project-plus-retry records retained their outcome categories, although one issued risk changed.
 
-The results support persistence of proxy-relative over-escalation, not a causal estimate of the settings change: execution dates, provider conditions, and stochasticity differ. V5 includes the saved reduced records and offline comparison; instructor access remains pending.
+The results support persistence of proxy-relative over-escalation, not a causal estimate of the settings change: execution dates, provider conditions, and stochasticity differ. V6 retains V5 with the saved reduced records and offline comparison; instructor access remains pending.
+
+
+## Full original M6 Test aggregation replay
+
+Post-hoc deterministic ordinal median risk plus union of specialist flags, on all 90 original Test case-seed pairs. The original gate and one-domain verification oracle were used. All 39 required verification domains matched archived reports. This component replay uses fixed specialist evidence, without fresh LLM inference.
+
+| Metric | Frozen original | Median + union flags |
+|---|---:|---:|
+| Correct issued | 32 | 50 |
+| Over-escalation | 39 | 20 |
+| Under-escalation | 0 | 1 |
+| Abstain | 19 | 19 |
+| Coverage | 78.89% | 78.89% |
+| Pooled selective error | 54.93% | 29.58% |
+| Proxy-HIGH under-escalations | 0 | 1 |
+| Verifications | 39 | 39 |
+
+Paired transitions: 19 over-escalations became correct, one correct decision became an under-escalation, and the remaining 70 outcome categories were unchanged. This does not change the frozen M6 results or establish a safe replacement coordinator. It is not an independent held-out evaluation; no latency or cost benefit is inferred. V6 includes the offline replay, and report V20 reconciliation passed for all 14 empirical tables. Restricted sharing approval and instructor access remain pending.

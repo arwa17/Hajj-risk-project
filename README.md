@@ -308,9 +308,13 @@ On 28 November 2026, all 61 affected Multi-Agent executions (43 primary Test, 18
 
 For the matched 43 primary Test executions, pooled selective error was 57.14% originally and 57.58% in the rerun; coverage was 81.40% and 76.74%, respectively. Mean wall time decreased from 47.37 s to 38.84 s, and HTTP attempts from 263 to 214. Three primary decisions and one clean-reference decision changed. Proxy-relative over-escalation persisted. The rerun took place later, so it cannot isolate the effects of the project/retry change from provider conditions or stochasticity. The frozen primary M6 results remain unchanged. See [RESULTS_SUMMARY.md](RESULTS_SUMMARY.md) for the matched comparison.
 
+### Full original-test aggregation replay
+
+A deterministic coordinator using ordinal median risk and the union of specialist flags was evaluated on all 90 original M6 Test case-seed pairs. The original gate (k=7) and bounded verification path were re-executed; all 39 requested verification domains matched saved specialist reports. No new LLM inference was required. Coverage remained 78.89%, pooled selective error decreased from 54.93% to 29.58%, and correct issued decisions increased from 32 to 50. Over-escalations decreased from 39 to 20, but one proxy-HIGH case was under-escalated. This is a post-hoc component intervention on fixed evidence, not an independent held-out experiment or a demonstrated improvement in real-world safety. No latency or billing improvement is inferred.
+
 ### Restricted evidence and one-command offline replay
 
-The current restricted archive is `CPCS683_FINAL_INSTRUCTOR_RECHECK_V5_PRIVATE.zip`, verified locally by the team on 28 November 2026. It retains V4 unchanged and adds the 61 reduced original-settings rerun records and paired analysis. It is a restricted instructor-review archive, **not included in this public repository**. Access and redistribution approval are still required; instructors should obtain the authorized copy from the team. It contains the original 30 synthetic Test cases with proxy labels, saved reduced records (117 per architecture including clean references), the 40 Validation cases, saved M7 and removal records, and a full-scoring addendum.
+The current restricted archive is `CPCS683_FINAL_INSTRUCTOR_RECHECK_V6_PRIVATE.zip`, verified locally by the team. It retains V5 unchanged, including the 61 reduced original-settings rerun records, and adds the full 90-run deterministic aggregation replay. It is a restricted instructor-review archive, **not included in this public repository**. Access and redistribution approval are still required; instructors should obtain the authorized copy from the team. It contains the original 30 synthetic Test cases with proxy labels, saved reduced records (117 per architecture including clean references), the 40 Validation cases, saved M7 and removal records, and a full-scoring addendum.
 
 After receiving an authorized copy, extract it into a new private directory and run from that directory:
 
@@ -318,7 +322,7 @@ After receiving an authorized copy, extract it into a new private directory and 
 python3 -I -B recompute_all.py
 ```
 
-Expected success marker: `COMPLETE_RECHECK_V5: PASS`. No API key or model calls are required. The team's V5 replay and separate V19 report-table reconciliation passed locally (13/13 empirical tables). The replay includes the original 2,000-draw bootstrap numerically, the additional bootstrap and case-level diagnostics/tests. It does not regenerate model responses, establish complete per-attempt journal linkage, or validate real-world risk. The original archive was separately used to reproduce the original bootstrap JSON byte-for-byte. Keep all protected artifacts outside the public repository.
+Expected success marker: `COMPLETE_RECHECK_V6: PASS`. No API key or model calls are required. The team's V6 replay and separate V20 report-table reconciliation passed locally (14/14 empirical tables). The replay includes the original 2,000-draw bootstrap numerically, the additional bootstrap and case-level diagnostics/tests. It does not regenerate model responses, establish complete per-attempt journal linkage, or validate real-world risk. The original archive was separately used to reproduce the original bootstrap JSON byte-for-byte. Keep all protected artifacts outside the public repository.
 
 ## 7. Reproducibility — exactly what is and is not verified
 
@@ -328,7 +332,7 @@ Expected success marker: `COMPLETE_RECHECK_V5: PASS`. No API key or model calls 
 | Offline unit/integration tests | **PASS locally:** 178 run, 0 failures, 0 errors, 1 skipped (private fixtures unavailable) |
 | Offline end-to-end system flow | **PASS locally:** scripted ISSUE, VERIFY → ISSUE, VERIFY → ABSTAIN for both agent architectures; no Gemini |
 | Offline scorer implementation | Included, covered by mock/offline tests; full replay requires private frozen files |
-| Numerical replay of saved experimental results | **PASS on the team machine** using restricted V5; not reproducible from the public repository alone; independent instructor access/replay not yet confirmed |
+| Numerical replay of saved experimental results | **PASS on the team machine** using restricted V6; not reproducible from the public repository alone; independent instructor access/replay not yet confirmed |
 | Exact journal linkage for every API attempt | **NOT PROVEN**: read-only audit found 884 of 894 recorded attempt slots matched exactly, with 6 missing same-slot WAL entries and 4 same-slot mismatches; some payloads were located in other WAL slots |
 
 The read-only WAL review found no differing content among duplicated journal records, but full provider-invocation coverage cannot be claimed. The published repository should contain no API credentials, source CSV, gold labels, private prompts, raw response bodies, checkpoints, model binaries or private experiment artifacts.
