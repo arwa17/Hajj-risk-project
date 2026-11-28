@@ -70,3 +70,38 @@ The 2,000-draw paired, stratified source-case bootstrap (21 clean and 9 altered 
 These are descriptive results from a limited, intentionally conditioned synthetic test set, not real operational validation. The paired bootstrap is a secondary analysis and should not be mistaken for preregistered primary inference.
 
 Limitations: verification-aware ML+Gate baseline not completed; full manual semantic review of all trajectories not independently completed; private traces and Gold Labels are excluded from this public source-code repository while redistribution and security review is pending; exact score reproduction needs those protected artifacts. No outcome was changed after test inspection.
+
+
+## M7 exploratory follow-up — separate from frozen M6 (28 November 2026)
+
+Forty previously used Validation cases × three seeds × ten arms = 1,200 decisions. Three additional specialist-removal conditions contribute 360 decisions. A = gemini-3.5-flash-lite; B = gemini-3.1-flash-lite. In M-XY, X is the specialist model and Y the coordinator model. A1 uses median aggregation; A2 disables verification. Shared upstream checkpoints were reused where applicable.
+
+| Arm | Correct issued | Over | Under | Abstain | Coverage | Pooled selective error |
+|---|---:|---:|---:|---:|---:|---:|
+| S-A | 44 | 62 | 0 | 14 | 88.33% | 58.49% |
+| S-B | 45 | 66 | 0 | 9 | 92.50% | 59.46% |
+| M-AA | 41 | 71 | 0 | 8 | 93.33% | 63.39% |
+| M-BB | 39 | 69 | 0 | 12 | 90.00% | 63.89% |
+| M-AB | 41 | 70 | 0 | 9 | 92.50% | 63.06% |
+| M-BA | 39 | 69 | 0 | 12 | 90.00% | 63.89% |
+| A1-A | 68 | 26 | 18 | 8 | 93.33% | 39.29% |
+| A1-B | 54 | 21 | 33 | 12 | 90.00% | 50.00% |
+| A2-A | 32 | 57 | 0 | 31 | 74.17% | 64.04% |
+| A2-B | 24 | 57 | 0 | 39 | 67.50% | 70.37% |
+
+Median aggregation produced 15 (A) and 27 (B) under-escalations of proxy-HIGH cases.
+
+| Model A removal condition | Correct issued | Over | Under | Abstain | Coverage | Pooled selective error |
+|---|---:|---:|---:|---:|---:|---:|
+| M-AA reference | 41 | 71 | 0 | 8 | 93.33% | 63.39% |
+| Without Crowd | 53 | 67 | 0 | 0 | 100.00% | 55.83% |
+| Without Health | 52 | 45 | 18 | 5 | 95.83% | 54.78% |
+| Without Environment | 45 | 70 | 0 | 5 | 95.83% | 60.87% |
+
+All 18 under-escalations after Health removal were proxy-HIGH. These are matched saved-upstream interventions, not independently regenerated complete systems. Exploratory differences and unadjusted intervals do not establish real operational safety.
+
+### M6 additional analysis and reproducibility
+
+The original 2,000-draw descriptive bootstrap was independently replayed against the archived inputs and matched the original JSON bytes. The additional case-level analyses in report V18 use 30 source cases (not 90 independent runs). The five post-hoc tests apply Holm correction; only latency was significant after correction at 0.05. The seed-average selective-error difference (+16.62 percentage points) and pooled difference (+16.69 points) use different estimands.
+
+Restricted V4 offline replay and the separate V18 empirical-table reconciliation passed locally (12/12 tables). See the README for the one-command procedure. No protected records or provider responses are included in this public repository. Instructor access is pending. The proxy labels are computed from inputs visible to the agents, so the scores measure formula agreement rather than independently validated risk.
