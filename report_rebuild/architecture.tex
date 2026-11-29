@@ -1,0 +1,32 @@
+\begin{tikzpicture}[
+  node distance=0.7cm and 0.85cm,
+  box/.style={draw,rounded corners=2pt,align=center,font=\footnotesize,
+              minimum height=0.85cm,inner sep=4pt},
+  line/.style={-{Latex[length=2mm]},line width=0.5pt}]
+\node[box,fill=gray!10,minimum width=4.3cm] (source) at (0,3.3)
+ {Same frozen case + shared ML prediction};
+\node[box,fill=cSA!12,minimum width=3.05cm] (general) at (-4.2,1.65)
+ {Single Agent\\Generalist};
+\node[box,fill=cMA!12,minimum width=2.7cm] (crowd) at (0.0,1.65)
+ {Crowd specialist};
+\node[box,fill=cMA!12,minimum width=2.7cm] (health) at (3.15,1.65)
+ {Health specialist};
+\node[box,fill=cMA!12,minimum width=2.7cm] (env) at (6.3,1.65)
+ {Environment specialist};
+\node[box,fill=cMA!18,minimum width=3.5cm] (coord) at (3.15,0.0)
+ {Coordinator + shared ML prediction};
+\node[box,fill=gray!15,minimum width=4.9cm] (gate) at (-0.65,-1.65)
+ {Same report validator + sufficiency gate ($k=7$)};
+\node[box,fill=gray!10,minimum width=8.7cm] (action) at (-0.65,-3.15)
+ {ISSUE \quad or \quad VERIFY one domain and re-evaluate \quad or \quad ABSTAIN};
+\draw[line] (source.west) -| (general.north);
+\draw[line] (source.south) -- (crowd.north);
+\draw[line] (source.east) -| (health.north);
+\draw[line] (source.east) -| (env.north);
+\draw[line] (crowd.south) |- (coord.west);
+\draw[line] (health.south) -- (coord.north);
+\draw[line] (env.south) |- (coord.east);
+\draw[line] (general.south) |- (gate.west);
+\draw[line] (coord.south) |- (gate.east);
+\draw[line] (gate.south) -- (action.north);
+\end{tikzpicture}

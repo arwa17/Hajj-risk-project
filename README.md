@@ -77,3 +77,14 @@ python3 -I -B report_rebuild/run_all.py --out /path/to/new-table-output
 ```
 
 The one-command workflow verifies the public source/split and saved evaluation, then rebuilds all 16 empirical LaTeX tables (109 data rows) from reduced records. The literature, controls and metric-definition tables are descriptive rather than measured outcomes. The separate restricted audit remains available for figures and extended trace/narrative checks. The team reports zero API payments using free quotas across days; Standard-rate estimates are hypothetical, not independently verified invoices. Qualified independent annotators were unavailable; proxy-label agreement is not human validation. No API key or paid inference is required. See [report rebuild instructions](report_rebuild/README.md).
+
+## Rebuild empirical tables and figures together
+
+Install matplotlib 3.10.8 in a separate Python environment, then run from the repository root:
+
+```sh
+python -m pip install matplotlib==3.10.8
+python -I -B report_rebuild/run_full.py --out new-report-output
+```
+
+The output directory must not exist. This runs the existing public source/split and 16-table replay, then generates four supplementary PNGs and the main quantitative TikZ plot coordinates/source, along with the descriptive architecture TikZ source. Native TikZ figures render when compiling the IEEE manuscript. The three descriptive tables are authored, not numerical experimental outputs. Figure inputs are checked against a sealed digest. All four PNGs matched the manuscript images byte-for-byte in the review environment; raster bytes may differ across platforms or plotting/font versions. No new LLM inference. Restricted trace/provenance checks remain separate. The earlier `run_all.py` remains available for standard-library-only table replay.

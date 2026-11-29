@@ -1,0 +1,17 @@
+\begin{tikzpicture}
+\begin{axis}[
+ width=\columnwidth,height=4.55cm,
+ ybar,bar width=12pt,ymin=0,ymax=100,
+ symbolic x coords={Coverage,Error,Safe},xtick=data,
+ ylabel={Mean percentage (\%)},
+ legend style={at={(0.5,1.04)},anchor=south,legend columns=-1,
+               font=\scriptsize,draw=none},
+ tick label style={font=\scriptsize},label style={font=\scriptsize},
+ enlarge x limits=0.25,ymajorgrids,grid style={gray!20}]
+ \addplot[fill=cSA,draw=none] coordinates
+    {(Coverage,@@SA0@@) (Error,@@SA1@@) (Safe,@@SA2@@)};
+ \addplot[fill=cMA,draw=none] coordinates
+    {(Coverage,@@MA0@@) (Error,@@MA1@@) (Safe,@@MA2@@)};
+ \legend{Single-Agent,Multi-Agent}
+\end{axis}
+\end{tikzpicture}
