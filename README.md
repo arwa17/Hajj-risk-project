@@ -116,7 +116,7 @@ TMPDIR="$HOME/.hajj-risk-test-tmp" \
 
 ## 3. Data preparation and experimental controls
 
-**Original source:** [Hajj and Umrah Crowd Management Dataset](https://www.kaggle.com/datasets/ziya07/hajj-and-umrah-crowd-management-dataset/data), 10,000 synthetic records. The source has no directly supplied operational-risk target, so this study defines a fixed **proxy** risk label from seven fields: crowd density (0.25), temperature (0.20), fatigue (0.15), stress (0.15), queue time (0.10), emergency event (0.10), and distance between people (0.05). Thresholds are LOW below 1.8; MEDIUM from 1.8 through 2.4; HIGH above 2.4. These are **proxy labels, not observed incident outcomes**. The agents see the same seven fields used in the proxy formula; agreement with this formula is not independent evidence of real risk judgment. This is the primary validity limitation. No independent human labels were collected. Kaggle metadata checked in November 2026 listed CC0 (Public Domain); that does not by itself authorize publication of private run journals.
+**Original source:** [Hajj and Umrah Crowd Management Dataset](https://www.kaggle.com/datasets/ziya07/hajj-and-umrah-crowd-management-dataset/data), 10,000 synthetic records. The source has no directly supplied operational-risk target, so this study defines a fixed **proxy** risk label from seven fields: crowd density (0.25), temperature (0.20), fatigue (0.15), stress (0.15), queue time (0.10), emergency event (0.10), and distance between people (0.05). Thresholds are LOW below 1.8; MEDIUM from 1.8 through 2.4; HIGH above 2.4. These are **proxy labels, not observed incident outcomes**. The agents see the same seven fields used in the proxy formula; agreement with this formula is not independent evidence of real risk judgment. This is the primary validity limitation. No independent human labels were collected. The team recorded CC0 (Public Domain) from Kaggle metadata in November 2026; independent license reconfirmation is pending; that does not by itself authorize publication of private run journals.
 
 The source is stratified into **7,000 train / 1,000 validation / 2,000 test** source records (`split_data.py`, seed 42). The shared XGBoost + SMOTENC training path fits preprocessing/resampling on training data only. It excludes the seven label-construction fields from its allowed 17 predictors. Both agent conditions consume the **same frozen model outputs**, not separate ML models.
 
@@ -279,9 +279,12 @@ Like M5, the second command writes within the designated private output director
 
 The aggregate result tables are also available in [`RESULTS_SUMMARY.md`](RESULTS_SUMMARY.md).
 
-## M7 — Exploratory follow-up (28 November 2026)
+## M7 — Exploratory follow-up (28–29 November 2026)
 
-The frozen M6 test outcomes and implementation are unchanged. M7 used 40 previously used development/validation cases and seeds 11, 42, 77, not a new held-out test. Model A was `gemini-3.5-flash-lite`; Model B was `gemini-3.1-flash-lite`. The ten-arm matrix contains 1,200 decisions; the three specialist-removal arms add 360. Shared upstream checkpoints were reused where applicable, with the coordinator and downstream path evaluated under the intervention. These are matched component experiments, not independent full end-to-end replications.
+**Final M7 update (29 November 2026):** the six removal arms now include both models (720 removal decisions; 1,920 total Validation decisions). The [final aggregate tables and seed repeatability probe](M7_FINAL_AGGREGATES.md) supersede the earlier Model-A-only removal summary. V7 adds Model B removal and 24 saved seed-probe reports. The restricted V7 evidence and private report reproduction package passed offline review in the assistant working environment; team-side V7 replay and authorized assessor access are still pending. No private records or credentials are published.
+
+
+The frozen M6 test outcomes and implementation are unchanged. M7 used 40 previously used development/validation cases and seeds 11, 42, 77, not a new held-out test. Model A was `gemini-3.5-flash-lite`; Model B was `gemini-3.1-flash-lite`. The ten-arm matrix contains 1,200 decisions; the six specialist-removal arms add 720. Shared upstream checkpoints were reused where applicable, with the coordinator and downstream path evaluated under the intervention. These are matched component experiments, not independent full end-to-end replications.
 
 | Condition | Coverage | Pooled selective error | Proxy-HIGH under-escalations |
 |---|---:|---:|---:|
@@ -314,7 +317,7 @@ A deterministic coordinator using ordinal median risk and the union of specialis
 
 ### Restricted evidence and one-command offline replay
 
-The current restricted archive is `CPCS683_FINAL_INSTRUCTOR_RECHECK_V6_PRIVATE.zip`, verified locally by the team. It retains V5 unchanged, including the 61 reduced original-settings rerun records, and adds the full 90-run deterministic aggregation replay. It is a restricted instructor-review archive, **not included in this public repository**. Access and redistribution approval are still required; instructors should obtain the authorized copy from the team. It contains the original 30 synthetic Test cases with proxy labels, saved reduced records (117 per architecture including clean references), the 40 Validation cases, saved M7 and removal records, and a full-scoring addendum.
+The earlier restricted archive `CPCS683_FINAL_INSTRUCTOR_RECHECK_V6_PRIVATE.zip` was verified locally by the team; current V7 access and replay instructions are in [M7_FINAL_AGGREGATES.md](M7_FINAL_AGGREGATES.md). It retains V5 unchanged, including the 61 reduced original-settings rerun records, and adds the full 90-run deterministic aggregation replay. It is a restricted instructor-review archive, **not included in this public repository**. Access and redistribution approval are still required; instructors should obtain the authorized copy from the team. It contains the original 30 synthetic Test cases with proxy labels, saved reduced records (117 per architecture including clean references), the 40 Validation cases, saved M7 and removal records, and a full-scoring addendum.
 
 After receiving an authorized copy, extract it into a new private directory and run from that directory:
 

@@ -53,3 +53,6 @@ private/
 data/
 results/private/
 **/__pycache__/
+
+# Keep only the empty example tracked; all real .env files stay ignored.
+!.env.example

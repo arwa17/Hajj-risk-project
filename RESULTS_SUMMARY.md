@@ -72,9 +72,12 @@ These are descriptive results from a limited, intentionally conditioned syntheti
 Limitations: verification-aware ML+Gate baseline not completed; full manual semantic review of all trajectories not independently completed; private traces and Gold Labels are excluded from this public source-code repository while redistribution and security review is pending; exact score reproduction needs those protected artifacts. No outcome was changed after test inspection.
 
 
-## M7 exploratory follow-up — separate from frozen M6 (28 November 2026)
+## M7 exploratory follow-up — separate from frozen M6 (28–29 November 2026)
 
-Forty previously used Validation cases × three seeds × ten arms = 1,200 decisions. Three additional specialist-removal conditions contribute 360 decisions. A = gemini-3.5-flash-lite; B = gemini-3.1-flash-lite. In M-XY, X is the specialist model and Y the coordinator model. A1 uses median aggregation; A2 disables verification. Shared upstream checkpoints were reused where applicable.
+**Final M7 update (29 November 2026):** the six removal arms now include both models (720 removal decisions; 1,920 total Validation decisions). The [final aggregate tables and seed repeatability probe](M7_FINAL_AGGREGATES.md) supersede the earlier Model-A-only removal summary. V7 adds Model B removal and 24 saved seed-probe reports. The restricted V7 evidence and private report reproduction package passed offline review in the assistant working environment; team-side V7 replay and authorized assessor access are still pending. No private records or credentials are published.
+
+
+Forty previously used Validation cases × three seeds × ten arms = 1,200 decisions. Six additional specialist-removal conditions contribute 720 decisions. A = gemini-3.5-flash-lite; B = gemini-3.1-flash-lite. In M-XY, X is the specialist model and Y the coordinator model. A1 uses median aggregation; A2 disables verification. Shared upstream checkpoints were reused where applicable.
 
 | Arm | Correct issued | Over | Under | Abstain | Coverage | Pooled selective error |
 |---|---:|---:|---:|---:|---:|---:|
