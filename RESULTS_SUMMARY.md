@@ -1,3 +1,5 @@
+> **Current M7 public evaluation release:** The screened cases, proxy labels, source dataset, split and reduced saved-run records are now included in [`evaluation_release/`](evaluation_release/README.md). Run `python3 -I -B evaluation_release/reproduce.py` and `python3 -I -B evaluation_release/verify_source_split.py`. Historical statements below about restricted data describe the previous release; raw HTTP journals, provider credentials, private checkpoints and complete private report evidence remain excluded. Instructor access to the full private package is separate.
+
 # M5 and M6 — Evaluation Results
 
 **Study:** CPCS683 Hajj Risk Study, with M4 Single-Agent baseline, M5 evaluation harness, and M6 controlled Multi-Agent comparison. **Data:** synthetic Hajj/Umrah crowd-management source.

@@ -1,0 +1,127 @@
+{
+  "generation_version": "cases-g3-v2",
+  "input_hashes": {
+    "raw_csv": "7c289edf5b3390b479c48ac5a493db566f6c46d4d587ae101b03d885bf948e8a",
+    "row_splits": "d7e0264ab0fa43d0c7681b8e555c9ed9f8981387ae174e412bb6301c6342888c",
+    "shared_predictions": "a537b0d580591ea7dadfbe2a5252260db7478554431a0696282b0850167792f5"
+  },
+  "selection_seeds": {
+    "test": 20261107,
+    "validation": 20261108
+  },
+  "case_id_policy": "seeded shuffled sequence; not ordered by class/group",
+  "code_hashes": {
+    "proxy_py": "e7ea623db1fae33d7e5442da1c4bdd932434b889ef760584602a873ea20fe403",
+    "corrupt_py": "826923f5f84ce95c5755941a0af6542e7672ac1a9fceb5f360486af5517fcea9",
+    "cases_py": "04e797dcc34665e18f0f7e3ad646b6448362e675f0c63846b95c488ed52fd1b9"
+  },
+  "label_policy": "gold from clean source; intentional class balancing and stress conditioning",
+  "suite_files": {
+    "test": {
+      "cases": {
+        "file": "test/cases.jsonl",
+        "sha256": "711801657e0048455c94011645d125bc309fb83fb6d5924185dca1374867ed3d",
+        "n": 30
+      },
+      "gold_labels": {
+        "file": "test/gold_labels.jsonl",
+        "sha256": "8e1d0386d0519e8e45828e3c8176a4a342ed8c51f124d1ca4be2139f9e44728d",
+        "n": 30
+      },
+      "clean_references": {
+        "file": "test/clean_references.jsonl",
+        "sha256": "e30034c04d38e1d8bed1912ad7f02c6ba1241e6c9e91da0fa73612642b96a6b0",
+        "n": 9
+      },
+      "private_metadata": {
+        "file": "test/private_metadata.jsonl",
+        "sha256": "89920dcddd9faf297b893138eccf2293abe019fc3385f34ecf832c77103ec25f",
+        "n": 30
+      },
+      "diagnostics": {
+        "source_partition": "test",
+        "class_counts": {
+          "MEDIUM": 10,
+          "HIGH": 10,
+          "LOW": 10
+        },
+        "group_counts": {
+          "conflicting": 3,
+          "missing": 3,
+          "noisy": 3,
+          "typical_clean": 18,
+          "borderline_clean": 3
+        },
+        "multi_domain_corruptions": 3,
+        "candidate_trials": {
+          "conflicting/HIGH": 15,
+          "conflicting/LOW": 1,
+          "conflicting/MEDIUM": 1,
+          "missing/HIGH": 1,
+          "missing/LOW": 2,
+          "missing/MEDIUM": 3,
+          "noisy/HIGH": 1,
+          "noisy/LOW": 7,
+          "noisy/MEDIUM": 2,
+          "typical_clean/HIGH": 6,
+          "typical_clean/LOW": 6,
+          "typical_clean/MEDIUM": 6
+        },
+        "stress_selection_warning": "Corrupted cases are selected for diagnostic influence, not random prevalence"
+      }
+    },
+    "validation": {
+      "cases": {
+        "file": "validation/cases.jsonl",
+        "sha256": "1247386f5b3bb9092e17ee56198f84e9f72e76358b9652ca0dba06bbfb1830b3",
+        "n": 40
+      },
+      "gold_labels": {
+        "file": "validation/gold_labels.jsonl",
+        "sha256": "c7817fa11fce66b0abb2769abfbac525c009ff06badd85cedca8b5c73dcfeac7",
+        "n": 40
+      },
+      "clean_references": {
+        "file": "validation/clean_references.jsonl",
+        "sha256": "79318037407d8de8dc1e9aae4826fb9c771be0895c516b91a21f893b6cfd2df4",
+        "n": 12
+      },
+      "private_metadata": {
+        "file": "validation/private_metadata.jsonl",
+        "sha256": "126e08aafae9a9e316d5017f8295f96b0a3b32884e04037fa6394abcf17fddfa",
+        "n": 40
+      },
+      "diagnostics": {
+        "source_partition": "validation",
+        "class_counts": {
+          "MEDIUM": 13,
+          "HIGH": 13,
+          "LOW": 14
+        },
+        "group_counts": {
+          "typical_clean": 24,
+          "conflicting": 4,
+          "noisy": 4,
+          "borderline_clean": 4,
+          "missing": 4
+        },
+        "multi_domain_corruptions": 4,
+        "candidate_trials": {
+          "conflicting/HIGH": 23,
+          "conflicting/LOW": 1,
+          "conflicting/MEDIUM": 8,
+          "missing/HIGH": 1,
+          "missing/LOW": 3,
+          "missing/MEDIUM": 2,
+          "noisy/HIGH": 2,
+          "noisy/LOW": 2,
+          "noisy/MEDIUM": 7,
+          "typical_clean/HIGH": 8,
+          "typical_clean/LOW": 8,
+          "typical_clean/MEDIUM": 8
+        },
+        "stress_selection_warning": "Corrupted cases are selected for diagnostic influence, not random prevalence"
+      }
+    }
+  }
+}

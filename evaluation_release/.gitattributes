@@ -1,0 +1,2 @@
+# Preserve original frozen bytes; do not normalize line endings.
+* -text

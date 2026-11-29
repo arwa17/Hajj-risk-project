@@ -1,0 +1,18 @@
+{
+  "gemini-3.1-flash-lite": {
+    "cross_seed_full_report": 10,
+    "cross_seed_risk": 12,
+    "cross_seed_risk_flags": 10,
+    "same_seed_full_report": 5,
+    "same_seed_risk": 6,
+    "same_seed_risk_flags": 5
+  },
+  "gemini-3.5-flash-lite": {
+    "cross_seed_full_report": 0,
+    "cross_seed_risk": 12,
+    "cross_seed_risk_flags": 6,
+    "same_seed_full_report": 6,
+    "same_seed_risk": 6,
+    "same_seed_risk_flags": 6
+  }
+}

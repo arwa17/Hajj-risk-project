@@ -1,0 +1,32 @@
+{
+  "frozen_source_commit": "df94ca581e9b1de2217ca2f5d264d684ae7aa881",
+  "license": "CC0 1.0 Universal, as attested by team (supplied CC0 deed); dataset-specific license page not independently verified here",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "limitations": [
+    "Original CSV, split and 70 case source links retained and checked against frozen hashes by verify_source_split.py. Full original shared ML training and provider journal provenance are not established by this public replay.",
+    "Proxy labels are deterministic formula-derived, not independent human ground truth.",
+    "M7 projected calls exclude raw HTTP responses, keys, raw request journals, and free-text reports; the public replay is not full private trace verification.",
+    "M6 reduced structured reports retained for original scorer, not raw HTTP.",
+    "All new comparisons are offline and exploratory."
+  ],
+  "m6_saved_runs": 234,
+  "m7_saved_decisions": 1920,
+  "seed_reports": 24,
+  "source_archives_sha256": {
+    "CPCS683_FINAL_EXPERIMENTS_EVIDENCE_PRIVATE_20261129_033346.zip": "71344692fa528e780fbd70df982c3a0b8f37d99abd81443df5c6279e0289a1c9",
+    "CPCS683_FINAL_INSTRUCTOR_RECHECK_V6_PRIVATE.zip": "44368cca1668e03d06320a47b3cb07b05acdc701189e440ad9f320f88715ef1c",
+    "HajjRisk_V2_SOURCE_AND_ORIGINAL_EVIDENCE_PRIVATE.zip": "c39f1c9a12b518be3f461a883901963844d4f5f31761cc4d49c6a6c0292b815d",
+    "M6_FULL_SCORING_ADDON.zip": "993b7d62e818eaac0c91974382a146c85f2120bf65e3dd33b883ee2c11dc431d",
+    "M7_FINAL_AUDIT_INPUT_20261127_220517.zip": "332f00553c98b83de6b4e251effeb67a4c2687534c3119e957be13e801631f7a",
+    "M7_SPECIALIST_REMOVAL_FINAL_20261128_185953.zip": "edd89a6155e8e4a1b63b01fb3d4de0a96a5e02cc772d71343825fa915a278953"
+  },
+  "source_dataset": "Hajj and Umrah Crowd Management Dataset, ziya07, Kaggle",
+  "source_file_sha256": {
+    "cases/validation/source_metadata.jsonl": "126e08aafae9a9e316d5017f8295f96b0a3b32884e04037fa6394abcf17fddfa",
+    "row_splits.csv": "d7e0264ab0fa43d0c7681b8e555c9ed9f8981387ae174e412bb6301c6342888c",
+    "source_dataset.csv": "7c289edf5b3390b479c48ac5a493db566f6c46d4d587ae101b03d885bf948e8a"
+  },
+  "source_url": "https://www.kaggle.com/datasets/ziya07/hajj-and-umrah-crowd-management-dataset",
+  "test_cases": 30,
+  "validation_cases": 40
+}
