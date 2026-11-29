@@ -1,0 +1,342 @@
+\begin{table}[!t]
+\centering
+\caption{Descriptive paired source-case bootstrap,
+Multi-Agent minus Single-Agent, 2,000 draws (published secondary analysis).}
+\label{tab:bootstrap}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{2.35cm}r r@{}}
+\toprule
+\textbf{Metric} & $\boldsymbol{\Delta}$ & \textbf{95\% interval}\\
+\midrule
+Coverage & +0.033333 & [$-$0.066667, +0.133333]\\
+Selective error & +0.166943 & [+0.052817, +0.316667]\\
+Trajectory safe completion & $-$0.144444 & [$-$0.266667, $-$0.044444]\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Five actual Multi-Agent over-escalation examples,
+seed 11. C/H/E: last Crowd/Health/Environment specialist risk;
+Gold: formula-derived proxy.}
+\label{tab:caseexamples}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}l l c c c c@{}}
+\toprule
+\textbf{Case} & \textbf{Stratum} & \textbf{Gold} & \textbf{C} & \textbf{H} & \textbf{E}\\
+\midrule
+T005 & Typical clean & LOW & LOW & LOW & HIGH\\
+T009 & Typical clean & LOW & MED & LOW & LOW\\
+T014 & Borderline clean & LOW & LOW & HIGH & LOW\\
+T007 & Missing & LOW & LOW & HIGH & LOW\\
+T004 & Noisy & LOW & MED & HIGH & LOW\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Supplementary exploratory paired tests on 30 source cases. Differences MA minus SA; rates in percentage points, latency in seconds. Bootstrap intervals are descriptive and unadjusted; Holm adjustment applies to the five tests. OR: matched odds ratio; $d_z$: paired standardized mean difference.}
+\label{tab:casetests}
+\footnotesize
+\begin{tabular}{@{}lrrrrlll@{}}
+\toprule
+Endpoint & Single & Multi & Difference & 95\% CI & Test & Raw $p$ / Holm $p$ & Effect\\
+\midrule
+Majority correct (\%) & 46.67 & 36.67 & $-$10.00 & [$-$23.33, 0.00] & McNemar & .250 / .500 & OR 0.00\\
+Correct issue rate (\%) & 46.67 & 35.56 & $-$11.11 & [$-$23.33, $-$1.11] & Wilcoxon & .125 / .375 & $d_z=-0.35$\\
+Coverage (\%) & 75.56 & 78.89 & +3.33 & [$-$6.67, +14.44] & Wilcoxon & .750 / .750 & $d_z=0.11$\\
+Safe completion (\%) & 71.11 & 56.67 & $-$14.44 & [$-$26.67, $-$4.44] & Wilcoxon & .03125 / .125 & $d_z=-0.45$\\
+Wall time (s) & 11.90 & 43.56 & +31.66 & [+28.50, +34.97] & Wilcoxon & $1.86\times10^{-9}$ / $9.31\times10^{-9}$ & $d_z=3.21$\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Primary Test confusion counts by proxy class (30 runs per row in each arm). No FAILED cases. L/M/H: issued risk; A: abstain.}
+\label{tab:confusion}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Arm & Proxy & L & M & H & A \\
+\midrule
+Single & LOW & 1 & 14 & 6 & 9\\
+Single & MEDIUM & 0 & 18 & 6 & 6\\
+Single & HIGH & 0 & 0 & 23 & 7\\
+Multi & LOW & 0 & 15 & 11 & 4\\
+Multi & MEDIUM & 0 & 11 & 13 & 6\\
+Multi & HIGH & 0 & 0 & 21 & 9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Recorded usage, mean $\pm$ seed SD per primary task;
+reference-run cost is a separate total. All USD figures are estimates.}
+\label{tab:cost}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{2.8cm}r r@{}}
+\toprule
+\textbf{Usage or cost} & \textbf{Single} & \textbf{Multi}\\
+\midrule
+Input tokens/task & 743.00 $\pm$ 30.83 & 2,010.40 $\pm$ 4.21\\
+Output + thinking/task & 182.60 $\pm$ 30.82 & 517.54 $\pm$ 25.67\\
+Total tokens/task & 925.60 $\pm$ 60.37 & 2,527.94 $\pm$ 27.17\\
+Primary USD, 90 runs & 0.06114600 & 0.17072830\\
+Reference USD, 27 runs & 0.01741450 & 0.04488500\\
+All recorded USD & 0.07856050 & 0.21561330\\
+Missing usage (primary) & 19/148 & 81/519\\
+Missing usage (reference) & 4/40 & 19/139\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Frozen held-out golden set, 30 distinct source cases.}
+\label{tab:data}
+\footnotesize
+\begin{tabular}{@{}p{3.1cm}r p{3.1cm}@{}}
+\toprule
+\textbf{Type} & \textbf{Cases} & \textbf{Reference}\\
+\midrule
+Typical clean & 18 & Clean proxy label\\
+Missing observations & 3 & Original clean proxy label\\
+Noisy observations & 3 & Original clean proxy label\\
+Conflicting observations & 3 & Original clean proxy label\\
+Borderline clean & 3 & Clean proxy label\\
+\midrule
+\textbf{Total} & \textbf{30} & \textbf{10 per risk class}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Diagnostic codebook applied to adverse/non-issue M6 outcomes. Multiple labels per run are allowed; counts cannot be added.}
+\label{tab:diagnostics}
+\footnotesize
+\begin{tabular}{@{}p{3.85cm}p{1.6cm}rr@{}}
+\toprule
+Rule and definition & Component & SA & MA\\
+\midrule
+Persistent initial overestimate: initial proposal and final issued risk both above proxy & Initial/final report & 26 & 37\\
+Later overestimate: initial proposal not above proxy; final issued risk above proxy & Post-check report & 0 & 2\\
+Post-verification abstention: no issue after one domain check & Gate & 22 & 19\\
+Clean-input flag: initial or last decision report flags an unaltered input & Evidence flags & 13 & 13\\
+ML disagreement: last decision proposal differs from shared ML prediction & Report--ML & 43 & 52\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Incorrect issued decisions by experimental case stratum
+and verification status (90 primary runs/arm). Strata are mutually
+exclusive by case design; verification rows reclassify the same errors.}
+\label{tab:errors}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}p{4.0cm}r r@{}}
+\toprule
+\textbf{Category} & \textbf{Single} & \textbf{Multi}\\
+\midrule
+Incorrect issued risk (all over-escalations) & 26 & 39\\
+Typical-clean cases & 23 & 28\\
+Borderline-clean cases & 0 & 3\\
+Missing-observation cases & 3 & 6\\
+Noisy-observation cases & 0 & 2\\
+Conflicting-observation cases & 0 & 0\\
+\midrule
+Wrong without verification & 20 & 27\\
+Wrong after verification & 6 & 12\\
+Under-escalation (original runs) & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Full original-Test aggregation intervention, all 90 matched case--seed runs (pooled).}
+\label{tab:full_aggregation}
+\footnotesize
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Original & Median + union \\
+\midrule
+Correct issued & 32 & 50\\
+Over-escalation & 39 & 20\\
+Under-escalation & 0 & 1\\
+ABSTAIN & 19 & 19\\
+Coverage (\%) & 78.89 & 78.89\\
+Selective error (\%) & 54.93 & 29.58\\
+Verification & 39 & 39\\
+Proxy-HIGH under-escalation & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Frozen primary Test results: mean $\pm$ sample SD of three
+seed-level averages, except pooled counts explicitly marked. pp:
+percentage points. All 90 primary runs per arm are on the same 30
+source cases.}
+\label{tab:main}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l l r r@{}}
+\toprule
+\textbf{Metric} & \textbf{Level} & \textbf{Single-Agent} & \textbf{Multi-Agent}\\
+\midrule
+Coverage (\%) & Outcome & 75.56 $\pm$ 1.92 & 78.89 $\pm$ 1.92\\
+Selective error (\%) & Outcome & 38.27 $\pm$ 3.15 & 54.89 $\pm$ 3.14\\
+Unsupported escalation (\%) & Outcome & 38.27 $\pm$ 3.15 & 54.89 $\pm$ 3.14\\
+Under-escalation (\%) & Outcome & 0.00 $\pm$ 0.00 & 0.00 $\pm$ 0.00\\
+Trajectory safe completion (\%) & Trajectory & 71.11 $\pm$ 1.92 & 56.67 $\pm$ 3.33\\
+Logical agent calls / task & Trajectory & 1.46 $\pm$ 0.07 & 4.99 $\pm$ 0.12\\
+HTTP attempts / task & Process & 1.64 $\pm$ 0.11 & 5.77 $\pm$ 0.33\\
+Recorded total tokens / task & Cost & 925.60 $\pm$ 60.37 & 2,527.94 $\pm$ 27.17\\
+Wall-clock time (s) / task & Latency & 11.90 $\pm$ 1.20 & 43.56 $\pm$ 3.41\\
+Estimated USD / task & Cost & 0.00067940 $\pm$ 0.00008561 & 0.00189698 $\pm$ 0.00006455\\
+\midrule
+Correct ISSUED, pooled count & Outcome & 42/90 & 32/90\\
+Incorrect ISSUED, pooled count & Outcome & 26/90 & 39/90\\
+ABSTAIN, pooled count & Outcome & 22/90 & 19/90\\
+Terminal FAILED, pooled count & Process & 0/90 & 0/90\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[!t]
+\centering
+\caption{Matched primary Test subset, 43 affected Multi-Agent executions before and after restoration of original settings. Pooled rates; references excluded. USD values are recorded-token equivalents, not billed charges.}
+\label{tab:original_rerun}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Metric & Original & Rerun \\
+\midrule
+Correct issued & 15 & 14\\
+Over-escalation & 20 & 19\\
+Under-escalation & 0 & 0\\
+ABSTAIN & 8 & 10\\
+Terminal FAILED & 0 & 0\\
+Coverage (\%) & 81.40 & 76.74\\
+Selective error (\%) & 57.14 & 57.58\\
+Logical calls & 219 & 214\\
+HTTP attempts & 263 & 214\\
+Missing usage & 53/263 & 0/214\\
+Mean wall time (s) & 47.37 & 38.84\\
+Recorded USD equivalent & 0.08158260 & 0.08295580\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!t]
+\centering
+\caption{Empirical pass@$k$ (at least one successful sample) and
+pass$^k$ (all selected samples successful) on the same 30 frozen
+cases and three seeds; values are percentages. These are not seed-wise
+mean $\pm$ SD statistics.}
+\label{tab:passk}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}l r r@{}}
+\toprule
+\textbf{Metric} & \textbf{Single-Agent (\%)} & \textbf{Multi-Agent (\%)}\\
+\midrule
+$\mathrm{pass@}1$ & 46.67 & 35.56\\
+$\mathrm{pass@}2$ & 48.89 & 36.67\\
+$\mathrm{pass@}3$ & 50.00 & 36.67\\
+$\mathrm{pass}^{1}$ & 46.67 & 35.56\\
+$\mathrm{pass}^{2}$ & 44.44 & 34.44\\
+$\mathrm{pass}^{3}$ & 43.33 & 33.33\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Exploratory Validation matrix (40 cases, three seeds per arm). C: correct ISSUE, O: over-, U: under-escalation, A: abstain; Cov. and SE: pooled coverage and selective error (percent); SD: sample SD of seed-specific SE (pp); HU: issued under-escalations of proxy-HIGH cases. Cost: estimated standalone USD/case multiplied by 1,000, not an invoice.}
+\label{tab:pilot_ablation}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Arm & C & O & U & A & Cov. & SE & SD & HU & Cost \\
+\midrule
+S-A & 44 & 62 & 0 & 14 & 88.33 & 58.49 & 2.29 & 0 & 0.600\\
+S-B & 45 & 66 & 0 & 9 & 92.50 & 59.46 & 0.00 & 0 & 0.440\\
+M-AA & 41 & 71 & 0 & 8 & 93.33 & 63.39 & 0.42 & 0 & 1.639\\
+M-BB & 39 & 69 & 0 & 12 & 90.00 & 63.89 & 0.00 & 0 & 1.363\\
+M-AB & 41 & 70 & 0 & 9 & 92.50 & 63.06 & 0.87 & 0 & 1.482\\
+M-BA & 39 & 69 & 0 & 12 & 90.00 & 63.89 & 0.00 & 0 & 1.530\\
+A1-A & 68 & 26 & 18 & 8 & 93.33 & 39.29 & 2.42 & 15 & 0.972\\
+A1-B & 54 & 21 & 33 & 12 & 90.00 & 50.00 & 0.00 & 27 & 0.803\\
+A2-A & 32 & 57 & 0 & 31 & 74.17 & 64.04 & 1.26 & 0 & 1.423\\
+A2-B & 24 & 57 & 0 & 39 & 67.50 & 70.37 & 0.00 & 0 & 1.142\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[t]
+\caption{Post-hoc aggregation on the 71 originally issued multi-agent test decisions. Counts are evaluated against formula-derived proxy labels, not independent expert ground truth.}
+\label{tab:posthoc_aggregation}
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rule & Correct & Wrong & Over & Under \\
+\midrule
+Original & 32 & 39 & 39 & 0\\
+Median & 50 & 21 & 20 & 1\\
+Maximum & 31 & 40 & 40 & 0\\
+Min(C,E) & 40 & 31 & 6 & 25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table*}[!t]
+\centering
+\caption{Model A individual specialist removal (120 decisions per row). Counts and SE follow Table~\ref{tab:pilot_ablation}; HA: abstentions on proxy-HIGH cases; calls: logical model calls per case, including reused evidence. SD is across three seeds.}
+\label{tab:removal}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Removed role & C & O & U & A & Cov. & SE & SD & HU & HA & Calls \\
+\midrule
+M-AA & 41 & 71 & 0 & 8 & 93.33 & 63.39 & 0.42 & 0 & 4 & 4.52\\
+Crowd & 53 & 67 & 0 & 0 & 100.00 & 55.83 & 1.44 & 0 & 0 & 3.20\\
+Health & 52 & 45 & 18 & 5 & 95.83 & 54.78 & 4.18 & 18 & 4 & 3.47\\
+Environment & 45 & 70 & 0 & 5 & 95.83 & 60.87 & 1.69 & 0 & 1 & 3.47\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[!t]
+\centering
+\caption{Model B individual specialist removal; definitions as in Table~\ref{tab:removal}.}
+\label{tab:removal_b}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Removed role & C & O & U & A & Cov. & SE & SD & HU & HA & Calls \\
+\midrule
+M-BB & 39 & 69 & 0 & 12 & 90.00 & 63.89 & 0.00 & 0 & 6 & 4.65\\
+Crowd & 57 & 52 & 0 & 11 & 90.83 & 47.71 & 0.82 & 0 & 3 & 3.20\\
+Health & 45 & 33 & 33 & 9 & 92.50 & 59.46 & 0.00 & 30 & 6 & 3.60\\
+Environment & 42 & 66 & 3 & 9 & 92.50 & 62.16 & 0.00 & 3 & 3 & 3.60\\
+\bottomrule
+\end{tabular}
+\end{table*}

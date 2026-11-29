@@ -69,3 +69,11 @@ The directional reliability hypothesis was not supported. M7 uses 40 previously 
 Earlier detailed milestone documentation remains available at [the preceding M7 documentation commit](https://github.com/arwa17/Hajj-risk-project/tree/72bb69da0b61418408ca5eba59201ca0377aa499). That snapshot describes the older restricted-data policy; this public release supersedes it only for the explicitly screened evaluation files. The complete V7 private evidence and report reconciliation package are available through authorized instructor review for all manuscript tables, figures and full trace replay; public replay does not replace the full private audit. No independent human labels, exact invoice, or exhaustive provider-attempt provenance are claimed. Do not use this prototype to direct real crowds.
 
 Research foundation: N. Samrgandi (2026), DOI [10.14569/IJACSA.2026.0170738](https://doi.org/10.14569/IJACSA.2026.0170738). Data attribution does not imply endorsement by the source authors.
+
+## Reproduce all empirical report tables
+
+```bash
+python3 -I -B report_rebuild/run_all.py --out /path/to/new-table-output
+```
+
+The one-command workflow verifies the public source/split and saved evaluation, then rebuilds all 16 empirical LaTeX tables (109 data rows) from reduced records. The literature, controls and metric-definition tables are descriptive rather than measured outcomes. The separate restricted audit remains available for figures and extended trace/narrative checks. The team reports zero API payments using free quotas across days; Standard-rate estimates are hypothetical, not independently verified invoices. Qualified independent annotators were unavailable; proxy-label agreement is not human validation. No API key or paid inference is required. See [report rebuild instructions](report_rebuild/README.md).
