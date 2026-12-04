@@ -4,6 +4,8 @@
 
 ## Reproduce the evaluation directly from GitHub
 
+The original public evaluation release is permanently identified by commit [`cec36b92fbdf9fb176201062414f39a38e1b3cb6`](https://github.com/arwa17/Hajj-risk-project/tree/cec36b92fbdf9fb176201062414f39a38e1b3cb6). Subsequent documentation-only changes do not alter the frozen experiments or their evaluation inputs. For the historical snapshot, check out that exact commit after cloning. See [CHANGELOG.md](CHANGELOG.md) for the final report alignment.
+
 ```bash
 git clone https://github.com/arwa17/Hajj-risk-project.git
 cd Hajj-risk-project
@@ -66,7 +68,7 @@ The directional reliability hypothesis was not supported. M7 uses 40 previously 
 | `examples/offline_demo.py`, `tests/study/` | Offline demo and source tests |
 | `evaluation_release/` | Published data and saved numerical replay |
 
-Earlier detailed milestone documentation remains available at [the preceding M7 documentation commit](https://github.com/arwa17/Hajj-risk-project/tree/72bb69da0b61418408ca5eba59201ca0377aa499). That snapshot describes the older restricted-data policy; this public release supersedes it only for the explicitly screened evaluation files. The complete V7 private evidence and report reconciliation package are available through authorized instructor review for all manuscript tables, figures and full trace replay; public replay does not replace the full private audit. No independent human labels, exact invoice, or exhaustive provider-attempt provenance are claimed. Do not use this prototype to direct real crowds.
+Earlier detailed milestone documentation remains available at [the preceding M7 documentation commit](https://github.com/arwa17/Hajj-risk-project/tree/72bb69da0b61418408ca5eba59201ca0377aa499). That snapshot describes the older restricted-data policy; this public release supersedes it only for the explicitly screened evaluation files. The pinned public evaluation release reproduces the frozen scores, empirical tables and figures. The complete V7 private evidence and report reconciliation package are available through authorized instructor review for additional trace, provenance and manuscript-narrative checks; public replay does not replace the full private audit. No independent human labels, exact invoice, or exhaustive provider-attempt provenance are claimed. Do not use this prototype to direct real crowds.
 
 Research foundation: N. Samrgandi (2026), DOI [10.14569/IJACSA.2026.0170738](https://doi.org/10.14569/IJACSA.2026.0170738). Data attribution does not imply endorsement by the source authors.
 
@@ -76,7 +78,7 @@ Research foundation: N. Samrgandi (2026), DOI [10.14569/IJACSA.2026.0170738](htt
 python3 -I -B report_rebuild/run_all.py --out /path/to/new-table-output
 ```
 
-The one-command workflow verifies the public source/split and saved evaluation, then rebuilds all 16 empirical LaTeX tables (109 data rows) from reduced records. The literature, controls and metric-definition tables are descriptive rather than measured outcomes. The separate restricted audit remains available for figures and extended trace/narrative checks. The team reports zero API payments using free quotas across days; Standard-rate estimates are hypothetical, not independently verified invoices. Qualified independent annotators were unavailable; proxy-label agreement is not human validation. No API key or paid inference is required. See [report rebuild instructions](report_rebuild/README.md).
+The one-command workflow verifies the public source/split and saved evaluation, then rebuilds all 16 empirical LaTeX tables (109 data rows) from reduced records. The literature, controls and metric-definition tables are descriptive rather than measured outcomes. The public full rebuild below also generates the empirical figures. The separate restricted audit remains available for extended trace, provenance and narrative checks. The team reports zero API payments using free quotas across days; Standard-rate estimates are hypothetical, not independently verified invoices. Qualified independent annotators were unavailable; proxy-label agreement is not human validation. No API key or paid inference is required. See [report rebuild instructions](report_rebuild/README.md).
 
 ## Rebuild empirical tables and figures together
 
@@ -87,4 +89,4 @@ python -m pip install matplotlib==3.10.8
 python -I -B report_rebuild/run_full.py --out new-report-output
 ```
 
-The output directory must not exist. This runs the existing public source/split and 16-table replay, then generates four supplementary PNGs and the main quantitative TikZ plot coordinates/source, along with the descriptive architecture TikZ source. Native TikZ figures render when compiling the IEEE manuscript. The three descriptive tables are authored, not numerical experimental outputs. Figure inputs are checked against a sealed digest. All four PNGs matched the manuscript images byte-for-byte in the review environment; raster bytes may differ across platforms or plotting/font versions. No new LLM inference. Restricted trace/provenance checks remain separate. The earlier `run_all.py` remains available for standard-library-only table replay.
+The output directory must not exist. This runs the existing public source/split and 16-table replay, then generates four supplementary PNGs and the main quantitative TikZ plot coordinates/source, along with the descriptive architecture TikZ source. Native TikZ figures render when compiling the IEEE manuscript. The three descriptive tables are authored, not numerical experimental outputs. Figure inputs are checked against a sealed digest. All four PNGs matched the manuscript images byte-for-byte in the review environment; raster bytes may differ across platforms or plotting/font versions. No new LLM inference. Restricted trace/provenance checks remain separate. The earlier `run_all.py` remains available for standard-library-only table replay. The descriptive architecture labels in the original pinned release predate the final manuscript revision; the documentation-aligned version explicitly shows that only the generalist and coordinator receive the shared ML prediction. The architecture is descriptive, not an empirical figure.
